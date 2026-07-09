@@ -1,0 +1,8 @@
+asgiref==3.11.1
+bleach==6.4.0
+Django==6.0.6
+django-axes==8.3.1
+django-summernote==0.8.20.0
+python-dotenv==1.2.2
+sqlparse==0.5.5
+webencodings==0.5.1

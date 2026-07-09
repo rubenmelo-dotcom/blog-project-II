@@ -1,0 +1,23 @@
+services:
+  django-app:
+    container_name: django-app
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    ports:
+      - 8000:8000
+    volumes:
+      - ./django-app:/django-app
+      - ./data/web/static:/data/web/static
+      - ./data/web/media:/data/web/media
+    env_file:
+      - ./dotenv_files/.env
+    depends_on:
+      - psql_db
+  psql_db:
+    container_name: psql_db
+    image: postgres:14.23-alpine3.23
+    volumes:
+      - ./data/postgres/data:/var/lib/postgresql/data/
+    env_file:
+      - ./dotenv_files/.env
